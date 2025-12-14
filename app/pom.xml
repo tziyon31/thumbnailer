@@ -48,8 +48,28 @@
                 </executions>
             </plugin>
 
+            <!-- CHANGE: added docker build during mvn package -->
+            <plugin>
+                <groupId>com.spotify</groupId>
+                <artifactId>dockerfile-maven-plugin</artifactId>
+                <version>1.4.13</version>
+                <executions>
+                    <execution>
+                        <id>build-docker-image</id> <!-- CHANGE: new execution -->
+                        <phase>package</phase>      <!-- CHANGE: bind to package -->
+                        <goals>
+                            <goal>build</goal>       <!-- CHANGE: build image -->
+                        </goals>
+                    </execution>
+                </executions>
+                <configuration>
+                    <repository>thumbnailer</repository> <!-- CHANGE: image name -->
+                    <tag>${project.version}</tag>         <!-- CHANGE: tag from pom version -->
+                </configuration>
+            </plugin>
+            <!-- CHANGE: end of docker plugin -->
+
         </plugins>
     </build>
-
-
 </project>
+
